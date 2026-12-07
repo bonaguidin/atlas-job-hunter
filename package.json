@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "build:config": "node scripts/build-config.mjs",
     "dev": "wrangler dev --test-scheduled",
     "deploy": "wrangler deploy",

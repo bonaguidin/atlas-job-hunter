@@ -14,7 +14,7 @@ crons = ["* * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "atlas"
-database_id = "REPLACE_WITH_YOUR_DATABASE_ID"   # from `npx wrangler d1 create atlas`
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"   # npm run setup fills this in
 migrations_dir = "migrations"
 
 [vars]
@@ -27,7 +27,7 @@ SCORE_BATCH = "4"
 # 150 jobs a day is roughly $10 to $25 a month. Raise it if alerts feel thin.
 SCORE_DAILY_CAP = "150"
 
-# Secrets, set with `npx wrangler secret put <NAME>` (never commit these):
+# Secrets. npm run setup saves these; to change one, run `npx wrangler secret put <NAME>`:
 #   ANTHROPIC_API_KEY
 #   TELEGRAM_BOT_TOKEN
 #   TELEGRAM_WEBHOOK_SECRET   any long random string
