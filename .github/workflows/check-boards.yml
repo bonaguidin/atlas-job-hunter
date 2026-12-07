@@ -1,0 +1,24 @@
+# Confirms every employer board in config/companies.json answers. Runs when the
+# list changes, and from the Actions tab any time ("Run workflow").
+name: Check employer boards
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "config/companies.json"
+      - "scripts/check-boards.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-boards.mjs
