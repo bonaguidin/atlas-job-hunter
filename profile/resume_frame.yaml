@@ -1,0 +1,59 @@
+# The fixed parts of every tailored resume. Tailoring never writes these:
+# Claude only chooses and rewords the lines under them, using fact_bank.md.
+# This sample belongs to Casey Lin, a made-up demo person. Replace it with yours.
+
+name: Casey Lin
+contact:
+  - Denver, CO
+  - casey@example.com
+  - linkedin.com/in/example
+
+# Each role draws only on fact-bank sections whose heading starts with one of
+# its fact_sections. bullets: [fewest, most] lines for that role.
+roles:
+  - id: fra_coordinator
+    org: Front Range Youth Alliance, Denver, CO
+    title: Operations Coordinator
+    dates: 2022 to present
+    fact_sections: ["Front Range Youth Alliance, Operations Coordinator"]
+    bullets: [3, 5]
+  - id: fra_assistant
+    org: Front Range Youth Alliance, Denver, CO
+    title: Program Assistant
+    dates: 2020 to 2022
+    fact_sections: ["Front Range Youth Alliance, Program Assistant"]
+    bullets: [0, 2]
+  - id: corner_grind
+    org: Corner Grind Coffee, Boulder, CO
+    title: Barista and Shift Lead
+    dates: 2017 to 2020
+    fact_sections: ["Corner Grind Coffee"]
+    bullets: [0, 1]
+
+# Side projects. A project line may only use facts from the "Projects" section
+# that mention the project's name (the part before any comma).
+projects:
+  - id: food_share
+    name: Food Share Tracker
+    detail: Airtable, Zapier
+  - id: team_wiki
+    name: Team wiki
+    detail: Notion
+
+# Printed as written. Leave empty if you have no degree: tailoring then never mentions one.
+education:
+  - B.A. Communications, University of Northern Colorado, 2019
+
+skills:
+  Tools: [Google Workspace, Airtable, Notion, Zapier, Asana, Slack, basic SQL]
+  Operations: [Process documentation, Vendor management, Budget tracking, Staff onboarding, Event logistics]
+
+certifications:
+  - Google Project Management Certificate
+  - "In progress: Salesforce Administrator"
+
+# What tailoring should lead with for different kinds of jobs. Optional.
+lead_with: >-
+  For operations and program roles, lead with the scheduling rollout, reporting
+  and budget work. For customer success and onboarding roles, lead with staff
+  onboarding, training and the shared inbox.

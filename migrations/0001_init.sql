@@ -44,7 +44,15 @@ CREATE TABLE jobs (
   degree_required INTEGER NOT NULL DEFAULT 0,-- the posting requires a degree with no alternative
   duties_fit      INTEGER,                   -- 0 to 10, from the scorer's breakdown
   years_required  INTEGER,
-  level_fit       TEXT                       -- at_or_below | stretch | well_beyond
+  level_fit       TEXT,                      -- at_or_below | stretch | well_beyond
+  -- Resume tailoring, started from the Applying button. queued -> working ->
+  -- done (or failed after 3 tries). The cron run picks up queued jobs, so a
+  -- button press never waits on the model.
+  tailor_status   TEXT,
+  tailor_requested_at TEXT,
+  tailor_started_at TEXT,
+  tailor_attempts INTEGER NOT NULL DEFAULT 0,
+  tailor_error    TEXT
 );
 
 CREATE INDEX jobs_company ON jobs(company_key, closed_at);
@@ -58,3 +66,16 @@ CREATE TABLE meta (
   key   TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+
+-- Every tailored version sent, so you can reuse it later.
+CREATE TABLE tailored_resumes (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  job_id      INTEGER NOT NULL,
+  created_at  TEXT NOT NULL,
+  model       TEXT,
+  content     TEXT NOT NULL,   -- the checked JSON the files were built from
+  problems    TEXT,            -- check failures left after the retry, if any
+  font_size   REAL,
+  pages       INTEGER
+);
+CREATE INDEX tailored_job ON tailored_resumes(job_id);

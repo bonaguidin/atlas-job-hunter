@@ -14,9 +14,15 @@ ones to the user on Telegram.
 - `src/rules.ts`: free title, pay, industry and location filters before any Claude call.
 - `src/score.ts`: Claude scoring, pay adjustment, excluded-industry zero, routing.
 - `src/alerts.ts`, `recap.ts`: live alerts, the morning digest, the evening recap.
+- `src/tailor.ts`, `tailor-run.ts`, `resume-doc.ts`, `render-pdf.ts`, `render-docx.ts`:
+  resume tailoring from the Applying button. Claude picks and rewords facts;
+  `checkTailored` rejects any line whose numbers or facts don't trace to the
+  fact bank. Don't loosen those checks.
 - `src/claude-health.ts`: warns on Telegram when Claude credits or the key fail.
 - `src/help.ts`, `telegram.ts`, `demo.ts`.
-- `profile/targeting.yaml`, `profile/resume.md`: the user's goals and resume.
+- `profile/targeting.yaml`, `resume.md`, `resume_frame.yaml`, `fact_bank.md`:
+  the user's goals, resume, the fixed parts of a tailored resume, and every
+  claim tailoring may use.
   Compiled into `src/generated/` by `scripts/build-config.mjs` (runs before
   test, typecheck and deploy; the folder is git-ignored).
 - `config/companies.json`: every employer board. `paused: "<reason>"` stops polling.
@@ -33,7 +39,7 @@ npm run dev         # local Worker; curl "http://localhost:8787/__scheduled"
 
 ## Testing notes
 
-- Tests use a frozen copy of the sample profile (`test/fixtures/targeting.yaml`),
+- Tests use a frozen copy of the sample profile (`test/fixtures/profile/`),
   so editing `profile/` never breaks them.
 - Parsers are tested against saved responses in `test/fixtures/`. Add one when
   adding a source.
