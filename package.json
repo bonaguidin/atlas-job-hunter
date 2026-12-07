@@ -1,0 +1,25 @@
+{
+  "name": "atlas-job-hunter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:config": "node scripts/build-config.mjs",
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply atlas --remote",
+    "test": "npm run build:config && vitest run",
+    "typecheck": "npm run build:config && tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1",
+    "yaml": "^2.9.1"
+  }
+}

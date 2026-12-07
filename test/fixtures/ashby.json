@@ -1,0 +1,5 @@
+{"apiVersion":"1","jobs":[
+ {"id":"x-1","title":"AI Operations Associate","location":"Remote","isRemote":true,"workplaceType":"Remote","isListed":true,"jobUrl":"https://jobs.ashbyhq.com/gamma/x-1","publishedAt":"2026-11-29T20:00:00.000+00:00","descriptionPlain":"Run AI ops.","compensation":{"compensationTierSummary":"$80K – $95K","summaryComponents":[{"compensationType":"Salary","interval":"1 YEAR","currencyCode":"USD","minValue":80000,"maxValue":95000}]}},
+ {"id":"x-2","title":"Community Manager","location":"Denver","isRemote":false,"workplaceType":"OnSite","isListed":true,"jobUrl":"https://jobs.ashbyhq.com/gamma/x-2","descriptionPlain":"Lead the community. $25 - $30 per hour"},
+ {"id":"x-3","title":"Unlisted Role","location":"Remote","isRemote":true,"isListed":false,"jobUrl":"https://jobs.ashbyhq.com/gamma/x-3"}
+]}
