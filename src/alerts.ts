@@ -63,7 +63,7 @@ export function alertButtons(j: Pick<AlertRow, "id" | "url">) {
     inline_keyboard: [
       [{ text: "Open posting", url: j.url }],
       [
-        { text: "Applying", callback_data: `apply:${j.id}` },
+        { text: "Applying + resume", callback_data: `apply:${j.id}` },
         { text: "Skip", callback_data: `skip:${j.id}` },
         { text: "Not for me", callback_data: `not_for_me:${j.id}` },
       ],

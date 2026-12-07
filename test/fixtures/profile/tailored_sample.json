@@ -1,0 +1,30 @@
+{
+  "summary": "Operations coordinator who turns messy processes into simple systems people use. Four years running day-to-day operations, onboarding and reporting for a growing nonprofit.",
+  "experience": [
+    { "role_id": "fra_coordinator", "bullets": [
+      { "text": "Moved volunteer scheduling from spreadsheets to an online tool; 90% of 120 volunteers used it within two months.", "fact_ids": ["F1"] },
+      { "text": "Built monthly program reports in Google Sheets that cut board prep from two days to half a day.", "fact_ids": ["F2"] },
+      { "text": "Run onboarding for about 15 new staff a year, from checklists and accounts to first-week training.", "fact_ids": ["F3"] },
+      { "text": "Manage vendor contracts and a $250k operating budget with the finance lead.", "fact_ids": ["F4"] }
+    ]},
+    { "role_id": "fra_assistant", "bullets": [
+      { "text": "Coordinated logistics for 30 community events a year with up to 400 attendees each.", "fact_ids": ["F8"] }
+    ]},
+    { "role_id": "corner_grind", "bullets": [
+      { "text": "Trained new hires and ran closing shifts for a team of six.", "fact_ids": ["F11"] }
+    ]}
+  ],
+  "projects": [
+    { "project_id": "food_share", "text": "Airtable base and Zapier flows a neighborhood food share uses to log 200 pickups a month.", "fact_ids": ["F12"] },
+    { "project_id": "team_wiki", "text": "Notion wiki template now used by 3 local nonprofits.", "fact_ids": ["F13"] }
+  ],
+  "recognition": [
+    { "text": "Wrote the organization's first process handbook: 40 pages covering 25 recurring tasks.", "fact_ids": ["F5"] }
+  ],
+  "skills": [
+    { "category": "Tools", "items": ["Google Workspace", "Airtable", "Notion", "Zapier"] },
+    { "category": "Operations", "items": ["Process documentation", "Staff onboarding", "Budget tracking"] }
+  ],
+  "certifications": ["Google Project Management Certificate"],
+  "notes": { "emphasis": ["Leads with the scheduling rollout and reporting"], "gaps": ["SQL reporting at scale"], "facts_to_confirm": [] }
+}
