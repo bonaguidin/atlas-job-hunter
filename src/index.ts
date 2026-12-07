@@ -6,6 +6,8 @@ import { pollBatch } from "./poll";
 import { runDemo } from "./demo";
 import { helpText, syncCommands } from "./help";
 import { claudeScorer, scorePending } from "./score";
+import { claudeTailorer } from "./tailor";
+import { processTailorQueue, requestTailor } from "./tailor-run";
 import { Telegram, escapeHtml } from "./telegram";
 import { localTime } from "./time";
 import type { Env } from "./types";
@@ -37,6 +39,23 @@ export async function runOnce(env: Env, now: Date, f: typeof fetch = fetch) {
     }
   };
 
+  // Resumes first: you are waiting on these, and polling can take a while.
+  let tailored = 0;
+  if (env.ANTHROPIC_API_KEY && env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
+    const tg = new Telegram(env.TELEGRAM_BOT_TOKEN, f);
+    const model = env.TAILOR_MODEL ?? env.SCORING_MODEL;
+    tailored = await safe(
+      "tailor",
+      () =>
+        processTailorQueue(env.DB, tg, env.TELEGRAM_CHAT_ID!, claudeTailorer(env), model, now, f).catch(async (err) => {
+          const problem = claudeProblem(err);
+          if (problem) await markBlocked(env.DB, problem, String(err), now);
+          throw err;
+        }),
+      0,
+    );
+  }
+
   const poll = await safe("poll", () => pollBatch(env.DB, companies, targeting, now, f), {
     polled: 0,
     failed: 0,
@@ -67,13 +86,13 @@ export async function runOnce(env: Env, now: Date, f: typeof fetch = fetch) {
     const tg = new Telegram(env.TELEGRAM_BOT_TOKEN, f);
     const chat = env.TELEGRAM_CHAT_ID;
     await safe("commands", () => syncCommands(env.DB, tg), false);
-    await safe("claude", () => syncClaudeAlert(env.DB, tg, chat, targeting, now, scored > 0), null);
+    await safe("claude", () => syncClaudeAlert(env.DB, tg, chat, targeting, now, scored > 0 || tailored > 0), null);
     alerted = await safe("alerts", () => dispatchAlerts(env.DB, tg, chat, targeting, now), 0);
     await safe("digest", () => maybeSendDigest(env.DB, tg, chat, targeting, now), false);
     await safe("recap", () => maybeSendRecap(env.DB, tg, chat, targeting, now), false);
   }
 
-  const summary = { at: now.toISOString(), ...poll, scored, alerted, ...(errors.length ? { errors } : {}) };
+  const summary = { at: now.toISOString(), ...poll, scored, alerted, ...(tailored ? { tailored } : {}), ...(errors.length ? { errors } : {}) };
   await env.DB.prepare("INSERT INTO meta (key, value) VALUES ('last_run', ?1) ON CONFLICT(key) DO UPDATE SET value = ?1")
     .bind(JSON.stringify(summary))
     .run();
@@ -166,20 +185,32 @@ async function handleTelegram(req: Request, env: Env, ctx: ExecutionContext): Pr
     }
     const [decision, idRaw] = cb.data.split(":");
     const id = Number(idRaw);
+    if (decision === "tailor" && Number.isInteger(id)) {
+      const queued = await requestTailor(env.DB, id, new Date());
+      await tg.answerCallback(cb.id, queued ? "Tailoring again: about 2 minutes" : "Already tailoring this one");
+      return new Response("ok");
+    }
     if (DECISIONS.has(decision) && Number.isInteger(id)) {
       await env.DB.prepare("UPDATE jobs SET decision = ?1, decided_at = ?2 WHERE id = ?3")
         .bind(decision, new Date().toISOString(), id)
         .run();
-      const label = DECISION_LABEL[decision];
+      let label = `${DECISION_LABEL[decision]} ✓`;
+      let toast = DECISION_LABEL[decision];
+      // Applying means you'll send a resume: start tailoring one now.
+      if (decision === "apply" && env.ANTHROPIC_API_KEY) {
+        const queued = await requestTailor(env.DB, id, new Date());
+        label = "Applying ✓ · resume on its way";
+        toast = queued ? "Tailoring your resume: about 2 minutes" : "Resume already on its way";
+      }
       const job = await env.DB.prepare("SELECT url FROM jobs WHERE id = ?1").bind(id).first<{ url: string }>();
       // Keep the posting link, and swap the choices for what was picked.
       await tg.editReplyMarkup(cb.message.chat.id, cb.message.message_id, {
         inline_keyboard: [
           ...(job ? [[{ text: "Open posting", url: job.url }]] : []),
-          [{ text: `${label} ✓`, callback_data: "noop:0" }],
+          [{ text: label, callback_data: "noop:0" }],
         ],
       });
-      await tg.answerCallback(cb.id, label);
+      await tg.answerCallback(cb.id, toast);
     } else {
       await tg.answerCallback(cb.id, "Already recorded");
     }
