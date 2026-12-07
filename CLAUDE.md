@@ -32,6 +32,7 @@ ones to the user on Telegram.
 
 ```bash
 npm install
+npm run setup       # first-time setup: database, deploy, keys, Telegram (see SETUP.md)
 npm test            # vitest; builds config first. In-memory SQLite stands in for D1.
 npm run typecheck
 npm run dev         # local Worker; curl "http://localhost:8787/__scheduled"
