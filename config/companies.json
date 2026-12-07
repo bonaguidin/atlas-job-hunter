@@ -1,0 +1,16 @@
+{
+  "companies": [
+    { "name": "Stripe", "ats": "greenhouse", "slug": "stripe", "industry": "fintech" },
+    { "name": "Figma", "ats": "greenhouse", "slug": "figma", "industry": "software" },
+    { "name": "Duolingo", "ats": "greenhouse", "slug": "duolingo", "industry": "edtech" },
+    { "name": "Airbnb", "ats": "greenhouse", "slug": "airbnb", "industry": "travel" },
+    { "name": "Gusto", "ats": "greenhouse", "slug": "gusto", "industry": "hr software" },
+    { "name": "Anthropic", "ats": "greenhouse", "slug": "anthropic", "industry": "ai", "dream": true },
+    { "name": "OpenAI", "ats": "ashby", "slug": "openai", "industry": "ai", "dream": true },
+    { "name": "Notion", "ats": "ashby", "slug": "notion", "industry": "software" },
+    { "name": "Zapier", "ats": "ashby", "slug": "zapier", "industry": "automation" },
+    { "name": "Ramp", "ats": "ashby", "slug": "ramp", "industry": "fintech" },
+    { "name": "Spotify", "ats": "lever", "slug": "spotify", "industry": "media" },
+    { "name": "Palantir", "ats": "lever", "slug": "palantir", "industry": "software" }
+  ]
+}

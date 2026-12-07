@@ -1,0 +1,5 @@
+{"jobs":[
+ {"id":1001,"title":"AI Enablement Specialist","updated_at":"2026-11-29T14:00:00-05:00","absolute_url":"https://boards.greenhouse.io/acme/jobs/1001","location":{"name":"Remote - US"}},
+ {"id":1002,"title":"Senior Software Engineer, Backend","updated_at":"2026-11-29T14:00:00-05:00","absolute_url":"https://boards.greenhouse.io/acme/jobs/1002","location":{"name":"Denver, CO"}},
+ {"id":1003,"title":"Product Operations Manager","updated_at":"2026-11-29T14:00:00-05:00","absolute_url":"https://boards.greenhouse.io/acme/jobs/1003","location":{"name":"Seattle, WA"}}
+],"meta":{"total":3}}

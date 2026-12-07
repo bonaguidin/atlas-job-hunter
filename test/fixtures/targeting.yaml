@@ -1,0 +1,106 @@
+# Frozen copy of the sample profile, so tests stay green when you edit
+# profile/targeting.yaml. Change this only when you change the rules code.
+
+candidate:
+  name: Casey
+  # Short facts the scorer should weigh. Keep each to one line.
+  facts:
+    - Bachelor's degree in communications. US citizen, no sponsorship needed.
+    - Strongest evidence - ran operations for a 40-person nonprofit and rolled out tools staff actually adopted.
+    - Open to entry and mid level, when the role has a growth path.
+
+# Kinds of work you want, best first. Titles are examples, not a whitelist:
+# the scorer reads the job description and judges the actual work.
+# alert: live sends alerts during the day; daily_digest saves them for one morning list.
+tiers:
+  - id: 1
+    name: Product and business operations
+    alert: live
+    example_titles:
+      - product operations
+      - business operations
+      - operations analyst
+      - program coordinator
+  - id: 2
+    name: Customer success
+    alert: live
+    example_titles:
+      - customer success manager
+      - implementation specialist
+      - onboarding specialist
+  - id: 3
+    name: Fallback
+    alert: daily_digest
+    example_titles:
+      - office manager
+      - operations manager
+
+pay:
+  floor_usd_year: 55000            # jobs listing a top of range below this are dropped
+  target_usd_year: [65000, 80000]  # the score rises above this range and falls below it
+
+location:
+  remote_us: true                  # accept fully remote US jobs
+  home_label: Denver area          # shown in messages; leave empty for remote only
+  # Place names that count as your area for onsite and hybrid jobs.
+  home_area:
+    - denver
+    - boulder
+    - aurora, co
+    - lakewood, co
+    - englewood, co
+    - broomfield
+    - littleton
+
+# Industries you won't work in. Matching employers score 0.
+exclude_industries:
+  - gambling
+  - healthcare
+
+alerts:
+  min_score: 70          # alert bar, 0 to 100. Lower it if alerts are too rare.
+  relocation_min: 85     # bar for dream-company jobs that would need a move
+  window_local: ["08:00", "18:00"]
+  timezone: America/Denver
+  max_per_hour: 3
+
+# Cheap title checks that run before any Claude call, to save money.
+title_rules:
+  # false: any title not excluded goes to the scorer, and include words only
+  # label why it passed. true: a title must contain one include word.
+  require_include: false
+  include:
+    - operations
+    - ops
+    - program
+    - project
+    - customer success
+    - implementation
+    - onboarding
+    - coordinator
+    - analyst
+  # Titles containing one of these skip the exclude list.
+  allow:
+    - power platform
+  exclude:
+    - software engineer
+    - data scientist
+    - principal
+    - vice president
+    - vp
+    - head of
+    - director
+    - intern
+    - nurse
+    - attorney
+    - accountant
+    - recruiter
+    - account executive
+    - sales development
+    - devops
+    - backend
+    - frontend
+    - full stack
+    - warehouse
+    - platform engineer
+    - driver

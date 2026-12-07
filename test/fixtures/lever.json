@@ -1,0 +1,4 @@
+[
+ {"id":"a1b2","text":"Automation Specialist","hostedUrl":"https://jobs.lever.co/beta/a1b2","createdAt":1764420000000,"workplaceType":"hybrid","categories":{"location":"Boulder, CO","commitment":"Full-time"},"descriptionPlain":"Own our workflow automation.","lists":[{"text":"What you'll do","content":"<li>Build n8n flows</li>"}],"additionalPlain":"Salary $65k - $78k","salaryRange":{"min":65000,"max":78000,"currency":"USD","interval":"per-year-salary"}},
+ {"id":"c3d4","text":"Customer Success Manager","hostedUrl":"https://jobs.lever.co/beta/c3d4","createdAt":1764420000000,"workplaceType":"remote","categories":{"location":"London, UK"},"descriptionPlain":"EMEA customers."}
+]
