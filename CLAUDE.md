@@ -55,3 +55,11 @@ npm run dev         # local Worker; curl "http://localhost:8787/__scheduled"
 - Migrations only add once they have shipped; never edit one a user may have applied.
 - New Telegram commands go in `COMMANDS` in `src/help.ts` so `/help` and the
   Telegram menu stay in sync.
+
+## Docs
+
+- `SETUP.md`: accounts, costs and `npm run setup`, for people.
+- `SETUP_PROMPT.md`: a prompt people paste into Claude, ChatGPT or Gemini. It
+  spells out the profile file formats, so update it when they change.
+- `docs/ALTERNATIVES.md`: other models, chat apps, hosts and sources, with difficulty.
+- `docs/ADD-ONS.md`: features left out of this version, with lessons learned.
