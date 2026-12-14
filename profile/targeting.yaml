@@ -38,7 +38,7 @@ tiers:
 
 pay:
   floor_usd_year: 55000            # jobs listing a top of range below this are dropped
-  target_usd_year: [65000, 80000]  # the score rises above this range and falls below it
+  target_usd_year: [65000, 80000]  # the score falls below this range; pay above it adds nothing
 
 location:
   remote_us: true                  # accept fully remote US jobs

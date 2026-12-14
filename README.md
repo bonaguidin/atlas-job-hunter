@@ -22,8 +22,8 @@ thing you see is a Telegram message when a job is a real fit:
    industries you avoid and places you can't work are dropped before any AI is involved.
 3. **Scores the rest with Claude.** It reads the full job description
    against your resume and goals, and answers one question: *is this worth
-   applying to?* You get a 0 to 100 score and a one-line reason. Pay above
-   your target nudges the score up.
+   applying to?* You get a 0 to 100 score and a one-line reason. Pay below
+   your target lowers the score; pay above it doesn't raise it.
 4. **Alerts you during your hours**, up to 3 an hour, best first. Good jobs
    outside your main targets wait for a morning digest, and an evening recap
    says what was found, so a quiet day reads as "nothing good yet", not "broken".

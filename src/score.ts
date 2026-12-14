@@ -80,14 +80,15 @@ Set degree_required to true when the posting requires a degree with no equivalen
 Excluded industries: ${excluded}. Set excluded_industry to true if the employer's business is in one of them.`;
 }
 
-/** Deterministic pay adjustment on top of the model's fit score. */
+/**
+ * Deterministic pay adjustment on top of the model's fit score. Pay below the
+ * target range lowers the score; pay above it adds nothing, because a high
+ * salary usually means a more senior job, not a better fit.
+ */
 export function payAdjustment(t: Targeting, payMin: number | null, payMax: number | null): number {
   if (payMin == null || payMax == null) return 0;
-  const [lo, hi] = t.pay.target_usd_year;
-  const mid = (payMin + payMax) / 2;
+  const [lo] = t.pay.target_usd_year;
   if (payMax < t.pay.floor_usd_year) return -100;
-  if (mid >= 100_000) return 8;
-  if (mid > hi) return 5;
   if (payMax >= lo) return 0;
   return -10;
 }

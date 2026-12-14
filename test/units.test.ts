@@ -120,11 +120,11 @@ describe("home area", () => {
 });
 
 describe("pay adjustment and routing", () => {
-  it("rewards pay above target and penalizes below", () => {
+  it("penalizes pay below target and adds nothing above it", () => {
     expect(payAdjustment(targeting, null, null)).toBe(0);
     expect(payAdjustment(targeting, 65000, 80000)).toBe(0);
-    expect(payAdjustment(targeting, 85000, 95000)).toBe(5);
-    expect(payAdjustment(targeting, 95000, 120000)).toBe(8);
+    expect(payAdjustment(targeting, 85000, 95000)).toBe(0);
+    expect(payAdjustment(targeting, 95000, 120000)).toBe(0);
     expect(payAdjustment(targeting, 55000, 62000)).toBe(-10);
   });
   it("routes by score, tier and relocation", () => {

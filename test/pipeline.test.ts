@@ -132,7 +132,7 @@ describe("pipeline", () => {
     expect(gh?.description).toContain("Help teams adopt AI tools.");
     expect(gh).toMatchObject({ pay_min: 72000, pay_max: 85000, score: 82 });
     const ai = await db.prepare("SELECT score FROM jobs WHERE title = 'AI Operations Associate'").first<{ score: number }>();
-    expect(ai?.score).toBe(87); // 82 + 5 for pay above target
+    expect(ai?.score).toBe(82); // pay above target adds nothing
   });
 
   it("zeroes excluded-industry employers and retries scoring errors up to 3 times", async () => {
