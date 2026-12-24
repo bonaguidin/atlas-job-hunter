@@ -11,7 +11,9 @@ thing you see is a Telegram message when a job is a real fit:
   <img src="docs/images/telegram-alert.png" alt="A Telegram alert from Atlas: job title, company, pay, a fit score with a one-line reason, and buttons for Open posting, Applying + resume, Skip and Not for me. Below it, the tailored resume notes and PDF." width="420">
 </p>
 
-<!-- DEMO VIDEO: replace this comment with the video link or embed. -->
+
+https://github.com/user-attachments/assets/18bf7a8c-3227-4f32-9006-9cb825c26c83
+
 
 ## What it does
 
